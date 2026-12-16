@@ -60,38 +60,6 @@ export default function SearchPage() {
         });
     }, [jobs, selectedCategories, minimumSalary]);
 
-    // 求人の削除
-    async function handleDelete(id: number) {
-        const confirmed = window.confirm("この求人を削除しますか？");
-
-        if (!confirmed) return;
-
-        try {
-            const response = await fetch(
-                `${API_URL}/api/jobs/${id}`,
-                { method: "DELETE" }
-            );
-
-            if (!response.ok) {
-                throw new Error("求人の削除に失敗しました");
-            }
-
-            setJobs((currentJobs) =>
-                currentJobs.filter((job) => job.id !== id)
-            );
-
-            alert("求人を削除しました！");
-        } catch (error) {
-            console.error(error);
-            alert("求人の削除に失敗しました。");
-        }
-    }
-
-    // 編集する求人を選択
-    function handleEdit(job: Job) {
-        console.log("編集対象の求人:", job);
-    }
-
     // カテゴリー選択
     function handleCategoryChange(category: string) {
         setSelectedCategories((currentCategories) => {
@@ -188,8 +156,6 @@ export default function SearchPage() {
                                     <JobCard
                                         key={job.id}
                                         job={job}
-                                        onDelete={handleDelete}
-                                        onEdit={handleEdit}
                                     />
                                 ))
                             ) : (
