@@ -23,7 +23,6 @@ export default function SearchPage() {
     const [jobs, setJobs] = useState<Job[]>([]);
     const [selectedCategories, setSelectedCategories] = useState<string[]>([]);
     const [minimumSalary, setMinimumSalary] = useState(0);
-    const [editingJob, setEditingJob] = useState<Job | null>(null);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState("");
 
@@ -90,7 +89,7 @@ export default function SearchPage() {
 
     // 編集する求人を選択
     function handleEdit(job: Job) {
-        setEditingJob(job);
+        console.log("編集対象の求人:", job);
     }
 
     // カテゴリー選択
