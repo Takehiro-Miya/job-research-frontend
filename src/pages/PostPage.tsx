@@ -1,6 +1,8 @@
 
 import { useState, type FormEvent } from "react";
 
+const API_URL = "https://job-research-api-knde.onrender.com";
+
 export default function PostPage() {
   const [title, setTitle] = useState("");
   const [company, setCompany] = useState("");
@@ -8,25 +10,24 @@ export default function PostPage() {
   const [salary, setSalary] = useState("");
   const [location, setLocation] = useState("");
   const [description, setDescription] = useState("");
-
   const [loading, setLoading] = useState(false);
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
 
     const newJob = {
-      title: title,
-      company: company,
-      category: category,
+      title,
+      company,
+      category,
       salary: Number(salary),
-      location: location,
-      description: description,
+      location,
+      description,
     };
 
     try {
       setLoading(true);
 
-      const response = await fetch("http://localhost:3000/api/jobs", {
+      const response = await fetch(`${API_URL}/api/jobs`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -52,7 +53,6 @@ export default function PostPage() {
       setSalary("");
       setLocation("");
       setDescription("");
-
     } catch (error) {
       console.error(error);
       alert("求人の投稿に失敗しました。");
