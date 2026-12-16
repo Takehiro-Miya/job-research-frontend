@@ -1,12 +1,12 @@
-
 import type { Job } from "../types";
 
 type JobCardProps = {
     job: Job;
     onDelete: (id: number) => void;
+    onEdit: (job: Job) => void;
 };
 
-export default function JobCard({ job, onDelete }: JobCardProps) {
+export default function JobCard({ job, onDelete, onEdit }: JobCardProps) {
     return (
         <article className="rounded-xl border border-gray-200 bg-white p-6 shadow-sm">
             <div>
@@ -22,7 +22,7 @@ export default function JobCard({ job, onDelete }: JobCardProps) {
                     {job.company}
                 </p>
 
-                <p className="shrink-0 font-bold text-blue-600">
+                <p className="font-bold text-blue-600">
                     {job.salary}万円〜
                 </p>
 
@@ -34,13 +34,23 @@ export default function JobCard({ job, onDelete }: JobCardProps) {
                     {job.description}
                 </p>
 
-                <button
-                    type="button"
-                    onClick={() => onDelete(job.id)}
-                    className="mt-5 rounded-lg bg-red-600 px-4 py-2 font-bold text-white hover:bg-red-700"
-                >
-                    削除
-                </button>
+                <div className="mt-5 flex gap-3">
+                    <button
+                        type="button"
+                        onClick={() => onEdit(job)}
+                        className="rounded-lg bg-blue-600 px-4 py-2 font-bold text-white hover:bg-blue-700"
+                    >
+                        編集
+                    </button>
+
+                    <button
+                        type="button"
+                        onClick={() => onDelete(job.id)}
+                        className="rounded-lg bg-red-600 px-4 py-2 font-bold text-white hover:bg-red-700"
+                    >
+                        削除
+                    </button>
+                </div>
             </div>
         </article>
     );
